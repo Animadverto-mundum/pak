@@ -1,0 +1,32 @@
+[package]
+name = "pak"
+version = "0.1.0"
+edition = "2021"
+description = "A friendly CLI to pack, compress and extract all common archive formats with progress bars and password support"
+
+[[bin]]
+name = "pak"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+indicatif = "0.17"
+anyhow = "1"
+walkdir = "2"
+rpassword = "7"
+ctrlc = "3"
+tar = "0.4"
+flate2 = "1"
+bzip2 = "0.5"
+xz2 = "0.1"
+zstd = "0.13"
+zip = { version = "2", default-features = false, features = ["aes-crypto", "deflate", "bzip2", "zstd", "time"] }
+sevenz-rust2 = { version = "0.13", features = ["compress", "aes256"] }
+globset = "0.4.18"
+
+[profile.release]
+opt-level = 3
+lto = true
+
+[dev-dependencies]
+tempfile = "3.27.0"

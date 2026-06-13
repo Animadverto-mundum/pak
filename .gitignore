@@ -1,0 +1,14 @@
+# Rust build output
+/target
+
+# Backups / editor / OS cruft
+*.swp
+*~
+.DS_Store
+
+# pak's own temporary artifacts (should never be committed)
+*.pak-partial
+.pak-staging-*
+
+# Cargo.lock is intentionally committed: pak ships as a binary, so a locked,
+# reproducible dependency set is desirable.
